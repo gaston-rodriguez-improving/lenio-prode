@@ -1,1 +1,1 @@
-export { ButtonIcon } from "./ButtonIcon";
+export { ButtonIcon } from "@demo/design-system";

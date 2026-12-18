@@ -1,1 +1,1 @@
-export { Warning } from "./Warning";
+export { Warning } from "@demo/design-system";

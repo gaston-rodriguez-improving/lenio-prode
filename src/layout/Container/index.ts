@@ -1,1 +1,1 @@
-export { Container } from "./Container";
+export { Container } from "@demo/design-system";

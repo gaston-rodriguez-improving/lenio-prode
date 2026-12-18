@@ -1,2 +1,1 @@
-export { Collapsable } from "./Collapsable";
-export { CollapsableContainer } from "./CollapsableContainer";
+export { Collapsable, CollapsableContainer } from "@demo/design-system";

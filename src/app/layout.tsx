@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import { PwaRegistration } from '@/components/common/PwaRegistration'
 import SessionWrapper from '@/components/common/SessionWrapper/SessionWrapper'
 import QueryProvider from '@/components/common/QueryProvider/QueryProvider'
+import DesignSystemProvider from '@/components/common/DesignSystemProvider/DesignSystemProvider'
 import { LocaleProvider } from '@/locale'
 import { DEFAULT_LOCALE, isSupportedLocale, LOCALE_COOKIE } from '@/locale/shared'
 import '@/styles/globals.css'
@@ -59,14 +60,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} className={poppins.variable}>
       <body>
-        <SessionWrapper>
-          <QueryProvider>
-            <LocaleProvider initialLocale={locale}>
-              <PwaRegistration />
-              {children}
-            </LocaleProvider>
-          </QueryProvider>
-        </SessionWrapper>
+        <DesignSystemProvider>
+          <SessionWrapper>
+            <QueryProvider>
+              <LocaleProvider initialLocale={locale}>
+                <PwaRegistration />
+                {children}
+              </LocaleProvider>
+            </QueryProvider>
+          </SessionWrapper>
+        </DesignSystemProvider>
       </body>
     </html>
   )

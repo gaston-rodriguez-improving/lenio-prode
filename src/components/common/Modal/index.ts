@@ -1,1 +1,1 @@
-export { Modal } from "./Modal";
+export { Modal } from "@demo/design-system";

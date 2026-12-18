@@ -1,3 +1,1 @@
-export { Card } from "./Card";
-export { CardFooter } from "./CardFooter";
-export { CardContent } from "./CardContent";
+export { Card, CardFooter, CardContent } from "@demo/design-system";

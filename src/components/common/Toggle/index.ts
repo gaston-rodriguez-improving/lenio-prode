@@ -1,1 +1,1 @@
-export { Toggle } from "./Toggle";
+export { Toggle } from "@demo/design-system";
