@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useLocalizedText } from "../../../locale";
@@ -6,18 +7,6 @@ import { formatDate } from "../../../utils/date";
 import { CountryFlag } from "../CountryFlag";
 import { CountrySelect } from "../CountrySelect";
 
-// Suppress webkit/firefox number-input spinners (idempotent).
-const INPUT_STYLE_ID = "match-input-no-spinner";
-if (typeof document !== "undefined" && !document.getElementById(INPUT_STYLE_ID)) {
-  const s = document.createElement("style");
-  s.id = INPUT_STYLE_ID;
-  s.textContent = `
-    .match-input-number::-webkit-outer-spin-button,
-    .match-input-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .match-input-number[type=number] { -moz-appearance: textfield; }
-  `;
-  document.head.appendChild(s);
-}
 
 interface MatchFinalsInputProps {
   className?: string;
@@ -71,10 +60,10 @@ const parseResults = (value: {
 
 // Shared input classes for goal/penalty inputs in the finals card
 const GOALS_INPUT_CLS =
-  "match-input-number ml-[6px] w-[34px] h-full rounded-[2px] border bg-transparent outline-none text-center text-[#233042] p-[6px] disabled:opacity-80";
+  "ml-[6px] w-[34px] h-full rounded-[2px] border bg-transparent outline-none text-center text-[#233042] p-[6px] disabled:opacity-80";
 
 const PENALTIS_INPUT_CLS =
-  "match-input-number text-[10px] absolute right-0 bottom-0 h-[16px] w-[16px] rounded-[2px] border bg-transparent outline-none text-center text-[#233042] disabled:opacity-80";
+  "text-[10px] absolute right-0 bottom-0 h-[16px] w-[16px] rounded-[2px] border bg-transparent outline-none text-center text-[#233042] disabled:opacity-80";
 
 function MatchFinalsInputComponent(
   props: React.PropsWithChildren<MatchFinalsInputProps>
@@ -384,9 +373,7 @@ function MatchFinalsInputComponent(
             <label className="ml-1">{countryLeft?.name}</label>
           </div>
         )}
-        <input
-          type="number"
-          inputMode={"decimal"}
+        <ScoreInput
           data-testid="finals-match-goals-left"
           className={className(GOALS_INPUT_CLS, borderCls)}
           defaultValue={props.goalsLeft}
@@ -395,9 +382,7 @@ function MatchFinalsInputComponent(
           onBlur={handleLeftInputBlur}
         />
         {showPenaltis && (
-          <input
-            type="number"
-            inputMode={"decimal"}
+          <ScoreInput
             data-testid="finals-match-penalties-left"
             className={className(PENALTIS_INPUT_CLS, borderCls)}
             defaultValue={props.penaltisLeft ?? ""}
@@ -427,9 +412,7 @@ function MatchFinalsInputComponent(
             <label className="ml-1">{countryRight?.name}</label>
           </div>
         )}
-        <input
-          type="number"
-          inputMode={"decimal"}
+        <ScoreInput
           data-testid="finals-match-goals-right"
           className={className(GOALS_INPUT_CLS, borderCls)}
           defaultValue={props.goalsRight}
@@ -438,9 +421,7 @@ function MatchFinalsInputComponent(
           onBlur={handleRightInputBlur}
         />
         {showPenaltis && (
-          <input
-            type="number"
-            inputMode={"decimal"}
+          <ScoreInput
             data-testid="finals-match-penalties-right"
             className={className(PENALTIS_INPUT_CLS, borderCls)}
             defaultValue={props.penaltisRight ?? ""}

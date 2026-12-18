@@ -1,6 +1,7 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
+import { NotifyTable } from './NotifyTable'
 
 type GroupConfig = {
   key: 'fecha-1' | 'fecha-2' | 'fecha-3'
@@ -215,24 +216,7 @@ export default async function UsersToNotifyByRoomPage({ params }: PageProps) {
             {rows.length === 0 ? (
               <p style={{ marginTop: 8 }}>Sin usuarios con partidos incompletos.</p>
             ) : (
-              <table cellPadding={8} style={{ borderCollapse: 'collapse', minWidth: 560 }}>
-                <thead>
-                  <tr>
-                    <th align="left">User</th>
-                    <th align="left">Email</th>
-                    <th align="right">Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((row) => (
-                    <tr key={`${group.key}:${row.userId}`}>
-                      <td>{row.name}</td>
-                      <td>{row.email}</td>
-                      <td align="right">{row.total}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <NotifyTable rows={rows} />
             )}
           </section>
         )

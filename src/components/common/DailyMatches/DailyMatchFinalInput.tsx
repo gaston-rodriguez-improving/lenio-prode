@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useInterval } from "../../../hooks/useInterval";
@@ -708,11 +709,9 @@ export function DailyMatchFinalInput(
         <div className="flex">
           {/* Left input group */}
           <div className="flex relative">
-            <input
-              type="number"
+            <ScoreInput
               min={0}
               max={99}
-              inputMode={"decimal"}
               tabIndex={props.order * 4}
               className={className(
                 scoreInputClass,
@@ -726,12 +725,10 @@ export function DailyMatchFinalInput(
             {showPenaltis && (
               <>
                 <div className="penaltis-divider" />
-                <input
+                <ScoreInput
                   key={`daily-pen-left-${showPenaltis ? "on" : "off"}`}
                   min={0}
                   max={99}
-                  type="number"
-                  inputMode={"decimal"}
                   tabIndex={props.order * 4 + 2}
                   className={className(
                     penaltisInputClass,
@@ -747,11 +744,9 @@ export function DailyMatchFinalInput(
           </div>
           {/* Right input group */}
           <div className="flex relative ml-[6px]">
-            <input
-              type="number"
+            <ScoreInput
               min={0}
               max={99}
-              inputMode={"decimal"}
               tabIndex={props.order * 4 + 1}
               className={className(
                 scoreInputClass,
@@ -765,12 +760,10 @@ export function DailyMatchFinalInput(
             {showPenaltis && (
               <>
                 <div className="penaltis-divider" />
-                <input
+                <ScoreInput
                   key={`daily-pen-right-${showPenaltis ? "on" : "off"}`}
                   min={0}
                   max={99}
-                  type="number"
-                  inputMode={"decimal"}
                   tabIndex={props.order * 4 + 3}
                   className={className(
                     penaltisInputClass,

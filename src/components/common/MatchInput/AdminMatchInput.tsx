@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useLocalizedText } from "../../../locale";
@@ -81,19 +82,15 @@ export function AdminMatchInput(
       <label className="text-[14px] whitespace-nowrap">{leftCountry?.name}</label>
       <div className="flex-none flex flex-col items-center">
         <div className="flex">
-          <input
-            type="number"
-            inputMode={"decimal"}
-            className="match-input-number text-[17px] bg-transparent max-w-[30px] rounded-[2px] outline-none text-black text-center border border-neutral-gray disabled:opacity-80"
+          <ScoreInput
+            className="text-[17px] bg-transparent max-w-[30px] rounded-[2px] outline-none text-black text-center border border-neutral-gray disabled:opacity-80"
             defaultValue={props.goalsLeft ?? ""}
             onChange={handleLeftGoalsChange}
             disabled={props.disabled}
             onBlur={handleLeftInputBlur}
           />
-          <input
-            type="number"
-            inputMode={"decimal"}
-            className="match-input-number text-[17px] bg-transparent max-w-[30px] rounded-[2px] outline-none text-black text-center border border-neutral-gray ml-[6px] disabled:opacity-80"
+          <ScoreInput
+            className="text-[17px] bg-transparent max-w-[30px] rounded-[2px] outline-none text-black text-center border border-neutral-gray ml-[6px] disabled:opacity-80"
             defaultValue={props.goalsRight ?? ""}
             onChange={handleRightGoalsChange}
             disabled={props.disabled}

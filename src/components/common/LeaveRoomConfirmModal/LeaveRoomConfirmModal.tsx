@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLocalizedText } from "../../../locale";
+import { TextInput } from "@demo/design-system";
 import { Button } from "../Button";
 import { Modal } from "../Modal";
 
@@ -39,9 +40,9 @@ export function LeaveRoomConfirmModal(props: LeaveRoomConfirmModalProps) {
           {i18n.leaveRoomConfirmPromptPrefix}{" "}
           <strong>{keyword}</strong> {i18n.leaveRoomConfirmPromptSuffix}
         </span>
-        <input
+        <TextInput
           placeholder={i18n.leaveRoomConfirmInputPlaceholder}
-          className="rounded-input border border-neutral-gray bg-transparent p-3 text-dark-navy shadow-none outline-none"
+          className="!bg-transparent !p-3"
           data-testid="leave-room-confirm-input"
           value={value}
           onChange={onChange}

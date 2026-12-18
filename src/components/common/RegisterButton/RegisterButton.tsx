@@ -1,4 +1,4 @@
-import { className } from "../../../utils/classname";
+import { SocialButton } from "@demo/design-system";
 import { GoogleIcon, MicrosoftIcon } from "../Icons";
 
 interface RegisterButtonProps {
@@ -12,26 +12,21 @@ const icons = {
 } as const;
 
 const iconColors: Record<RegisterButtonProps["icon"], string> = {
-  Google: "text-[#3c4043]",
-  Microsoft: "text-[#5e5e5e]",
+  Google: "#3c4043",
+  Microsoft: "#5e5e5e",
 };
 
 export function RegisterButton(props: RegisterButtonProps) {
   const Icon = icons[props.icon];
 
   return (
-    <button
-      type="button"
-      className={className(
-        "appearance-none border border-[#dadce0] bg-white font-[inherit] cursor-pointer rounded-[4px] py-[0.5em] px-[1.5em] inline-flex items-center gap-[0.5em] min-w-[220px] justify-center hover:bg-[#f8f9fa]",
-        iconColors[props.icon]
-      )}
+    <SocialButton
+      size="small"
+      icon={<Icon />}
+      iconColor={iconColors[props.icon]}
       onClick={props.onClick}
     >
-      <span className="flex items-center">
-        <Icon />
-      </span>
-      <span className="text-[15px] font-medium">Sign in with {props.icon}</span>
-    </button>
+      Sign in with {props.icon}
+    </SocialButton>
   );
 }

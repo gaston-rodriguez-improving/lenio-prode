@@ -1,7 +1,7 @@
 "use client";
 
 import { User } from "@/generated/prisma";
-import * as Dialog from "@radix-ui/react-dialog";
+import { FullScreenDialog, PlainButton } from "@demo/design-system";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useLocalizedText } from "../../../../locale";
@@ -60,35 +60,26 @@ export function MobileHeaderMenu(
     [props.onClose]
   );
 
-  const handleOpenChange = React.useCallback(
-    (open: boolean) => {
-      if (!open) props.onClose?.();
-    },
-    [props.onClose]
-  );
-
   return (
-    <Dialog.Root open={props.open} onOpenChange={handleOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Content
-          aria-describedby={undefined}
-          className="fixed left-0 top-0 z-[999] h-screen w-screen bg-brand-blue p-3 font-sans focus:outline-none"
-        >
-          <Dialog.Title className="sr-only">{i18n.headerTitle}</Dialog.Title>
+    <FullScreenDialog
+      open={!!props.open}
+      onClose={props.onClose}
+      label={i18n.headerTitle}
+    >
+      <div className="relative">
           <HeaderMessage
             className="pt-0 [&>div:first-child]:text-[20px] [&>div:nth-child(2)]:text-[20px]"
             title={props.title}
             subtitle={props.subtitle}
             prodeTitle={props.prodeTitle}
           />
-          <Dialog.Close asChild>
-            <button
-              type="button"
-              className="absolute right-3 top-3 cursor-pointer border-0 bg-transparent p-0"
-            >
-              <CloseIcon />
-            </button>
-          </Dialog.Close>
+          <PlainButton
+            onClick={props.onClose}
+            ariaLabel="Close"
+            className="!absolute right-0 top-0 cursor-pointer"
+          >
+            <CloseIcon />
+          </PlainButton>
           {props.userRanking &&
             (props.userRanking.points || props.userRanking.points === 0) &&
             (props.userRanking.ranking || props.userRanking.ranking === 0) && (
@@ -178,8 +169,7 @@ export function MobileHeaderMenu(
               </>
             )}
           </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+      </div>
+    </FullScreenDialog>
   );
 }

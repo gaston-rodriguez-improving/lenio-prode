@@ -3,6 +3,7 @@ import React from "react";
 import { ProdeRoom, User } from "@/generated/prisma";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { Button } from "@/components/common/Button";
+import { SegmentedControl } from "@demo/design-system";
 import { RoomWelcomeBar } from "@/components/common/Header";
 import { Pagination, Table } from "@/components/common/Table";
 import { UserPositionDisplay } from "@/components/common/UserPositionDisplay";
@@ -421,12 +422,9 @@ export default function RankingPage() {
           className="gap-3 [&>:first-child]:bg-[#00192c] [&>:first-child]:rounded-lg [&>:first-child]:text-xl [&>:first-child]:font-semibold [&>:first-child]:leading-tight [&>:first-child]:min-h-[50px] [&>:first-child]:py-0 [&>:first-child]:px-5 [&>:first-child]:normal-case [&>:first-child]:flex [&>:first-child]:items-center [&>:first-child]:gap-3 [&>:first-child]:flex-nowrap"
           title={
             <>
-              <button
-                onClick={() => router.back()}
-                className="inline-flex flex-none items-center justify-center rounded-md border border-white/40 px-3 py-[5px] text-[13px] font-semibold leading-none text-white whitespace-nowrap transition hover:bg-white/10 cursor-pointer"
-              >
+              <Button size="small" invert onClick={() => router.back()}>
                 ‹ {i18n.buttonLabelBack}
-              </button>
+              </Button>
               <span className="flex-1 whitespace-nowrap">
                 {i18n.rankingTitle}
               </span>
@@ -444,34 +442,14 @@ export default function RankingPage() {
           </Button>
         </ContainerHeader>
         <div className="mt-4 mb-4 flex w-full flex-wrap items-center justify-start gap-3">
-          <div className="inline-flex rounded-button bg-white/80 p-1 shadow-sm">
-            <button
-              type="button"
-              onClick={() => handleViewChange("list")}
-              aria-pressed={view === "list"}
-              className={className(
-                "rounded-button px-4 py-2 text-[14px] font-semibold transition",
-                view === "list"
-                  ? "bg-dark-navy text-white"
-                  : "text-dark-navy hover:bg-dark-navy/5",
-              )}
-            >
-              {i18n.rankingViewListLabel}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleViewChange("stats")}
-              aria-pressed={view === "stats"}
-              className={className(
-                "rounded-button px-4 py-2 text-[14px] font-semibold transition",
-                view === "stats"
-                  ? "bg-dark-navy text-white"
-                  : "text-dark-navy hover:bg-dark-navy/5",
-              )}
-              >
-              {i18n.rankingViewStatsLabel}
-            </button>
-          </div>
+          <SegmentedControl
+            value={view}
+            onChange={handleViewChange}
+            options={[
+              { value: "list", label: i18n.rankingViewListLabel },
+              { value: "stats", label: i18n.rankingViewStatsLabel },
+            ]}
+          />
         </div>
         {view === "list" ? (
           <>
@@ -480,102 +458,56 @@ export default function RankingPage() {
               <CardContent>
                 {/* Mobile table wrapper */}
                 <div className="lg:hidden overflow-hidden">
-                  <table className="border-collapse table-fixed w-full">
-                    <thead className="bg-table-header-bg">
-                      <tr>
-                        {/* Crown/action col */}
-                        <th
-                          scope="col"
-                          style={{
-                            width: "40px",
-                            minWidth: "40px",
-                            paddingRight: "8px",
-                          }}
-                          className="h-[55px] text-[20px] text-dark-navy font-semibold text-left px-3 py-[6px] whitespace-nowrap overflow-hidden"
-                        />
-                        {/* Pos col */}
-                        <th
-                          scope="col"
-                          style={{ width: "50px" }}
-                          className="h-[55px] text-[20px] text-dark-navy font-semibold text-left px-3 py-[6px] whitespace-nowrap overflow-hidden"
-                        >
-                          {i18n.rankingPositionColumn}
-                        </th>
-                        {/* Name col — grows */}
-                        <th
-                          scope="col"
-                          className="h-[55px] text-[20px] text-dark-navy font-semibold text-left px-3 py-[6px] whitespace-nowrap overflow-hidden"
-                        >
-                          {i18n.rankingNameColumn}
-                        </th>
-                        {/* Total col */}
-                        <th
-                          scope="col"
-                          style={{ width: "76px", paddingRight: "16px" }}
-                          className="h-[55px] text-[20px] text-dark-navy font-semibold text-right px-3 py-[6px] whitespace-nowrap overflow-hidden"
-                        >
-                          {i18n.rankingTotalColumn}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(props?.ranking || []).map((row, index) => (
-                        <tr
-                          key={index}
-                          onClick={() => handleUserClick(row)}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              handleUserClick(row);
-                            }
-                          }}
-                          tabIndex={0}
-                          role="button"
-                          className="h-[55px] text-[20px] hover:bg-[rgba(0,0,0,0.04)] [&:hover_*]:cursor-pointer"
-                        >
-                          {/* Crown/action cell */}
-                          <td
-                            style={{
-                              width: "40px",
-                              minWidth: "40px",
-                              paddingRight: "8px",
-                            }}
-                            className="px-3 py-[6px] text-[14px]"
-                          >
-                            {row.isAdmin ? (
-                              <ButtonIcon>
-                                <CrownIcon />
-                              </ButtonIcon>
-                            ) : props?.roomAdmin ? (
-                              <ButtonIcon onClick={handleRemoveUser(row.id)}>
-                                <CloseIcon color="#333" />
-                              </ButtonIcon>
-                            ) : null}
-                          </td>
-                          {/* Pos cell */}
-                          <td className="px-3 py-[6px] text-[14px]">
-                            <UserPositionDisplay position={row.ranking} />
-                          </td>
-                          {/* Name cell — truncates */}
-                          <td className="px-3 py-[6px] text-[14px] overflow-hidden max-w-0">
-                            <div className="truncate">
-                              <UserRankingDisplay
-                                name={row.name || ""}
-                                image={row.image}
-                              />
-                            </div>
-                          </td>
-                          {/* Total cell */}
-                          <td
-                            style={{ paddingRight: "16px" }}
-                            className="py-[6px] pl-3 text-[14px] text-right"
-                          >
-                            {row.points}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <Table
+                    fixed
+                    clickable
+                    onRowClick={handleUserClick}
+                    data={props?.ranking || []}
+                    columns={[
+                      {
+                        header: "",
+                        width: "40px",
+                        cellClassName: "!pr-2 !px-3 !py-[6px] !text-[14px]",
+                        accesor: (row) =>
+                          row.isAdmin ? (
+                            <ButtonIcon>
+                              <CrownIcon />
+                            </ButtonIcon>
+                          ) : props?.roomAdmin ? (
+                            <ButtonIcon onClick={handleRemoveUser(row.id)}>
+                              <CloseIcon color="#333" />
+                            </ButtonIcon>
+                          ) : null,
+                      },
+                      {
+                        header: i18n.rankingPositionColumn,
+                        width: "50px",
+                        cellClassName: "!px-3 !py-[6px] !text-[14px]",
+                        accesor: (row) => (
+                          <UserPositionDisplay position={row.ranking} />
+                        ),
+                      },
+                      {
+                        header: i18n.rankingNameColumn,
+                        cellClassName: "!px-3 !py-[6px] !text-[14px] max-w-0",
+                        ellipsis: true,
+                        accesor: (row) => (
+                          <UserRankingDisplay
+                            name={row.name || ""}
+                            image={row.image}
+                          />
+                        ),
+                      },
+                      {
+                        header: i18n.rankingTotalColumn,
+                        width: "76px",
+                        align: "RIGHT",
+                        headerClassName: "!pr-4",
+                        cellClassName: "!pr-4 !pl-3 !py-[6px] !text-[14px]",
+                        accesor: (row) => row.points,
+                      },
+                    ]}
+                  />
                 </div>
 
                 {/* Desktop table: auto layout, scroll container is this div */}

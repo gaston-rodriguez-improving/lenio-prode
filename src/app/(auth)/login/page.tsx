@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { Layout, Footer } from "@/layout";
 import { Button } from "@/components/common/Button";
+import { SocialButton } from "@demo/design-system";
 import { GoogleIcon, MicrosoftIcon } from "@/components/common/Icons";
 
 export default function LoginPage() {
@@ -64,30 +65,18 @@ export default function LoginPage() {
                 )}
 
                 <div className="flex flex-col gap-3 w-full">
-                  <button
-                    type="button"
+                  <SocialButton
+                    icon={<GoogleIcon />}
                     onClick={() => signIn("google", { callbackUrl: "/rooms" })}
-    className="bg-white rounded-[10px] h-[58px] w-full px-6 shadow-[0px_0px_1.5px_rgba(0,0,0,0.08),0px_2px_1.5px_rgba(0,0,0,0.17)] flex items-center justify-center gap-3 cursor-pointer transition duration-150 hover:bg-[#f8f9fa] hover:shadow-md active:scale-[0.98]"
                   >
-                    <span className="flex items-center [&_svg]:h-6 [&_svg]:w-6">
-                      <GoogleIcon />
-                    </span>
-                    <span className="font-medium text-[20px] text-black/[0.54]">
-                      Sign In with Google
-                    </span>
-                  </button>
-                  <button
-                    type="button"
+                    Sign In with Google
+                  </SocialButton>
+                  <SocialButton
+                    icon={<MicrosoftIcon />}
                     onClick={() => signIn("azure-ad", { callbackUrl: "/rooms" })}
-    className="bg-white rounded-[10px] h-[58px] w-full px-6 shadow-[0px_0px_1.5px_rgba(0,0,0,0.08),0px_2px_1.5px_rgba(0,0,0,0.17)] flex items-center justify-center gap-3 cursor-pointer transition duration-150 hover:bg-[#f8f9fa] hover:shadow-md active:scale-[0.98]"
                   >
-                    <span className="flex items-center [&_svg]:h-6 [&_svg]:w-6">
-                      <MicrosoftIcon />
-                    </span>
-                    <span className="font-medium text-[20px] text-black/[0.54]">
-                      Sign In with Microsoft
-                    </span>
-                  </button>
+                    Sign In with Microsoft
+                  </SocialButton>
                 </div>
               </>
             )}

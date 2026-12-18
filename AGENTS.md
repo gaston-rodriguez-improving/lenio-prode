@@ -28,7 +28,7 @@ The app is a Next.js 16 App Router project backed by Prisma 7 (with `@prisma/ada
 
 ## UI primitives (design system)
 
-Button, ButtonIcon, Toggle, Warning, Modal, Table, Form*, Collapsable, Card*, Container come from the Material UI design system `@demo/design-system` (repo: `../design-system-demo`, catalog in its `DESIGN-SYSTEM.md`). The files under `components/common/*` and `layout/*` for these are one-line re-exports, so existing imports keep working. Build new UI from these components; do not import `@mui/material` directly in app code. After changing the design system, run `npm run ds:sync` (it is copied via `install-links=true` in `.npmrc`).
+The app's UI is built from the Material UI design system `@demo/design-system` (repo: `../design-system-demo`, catalog in its `DESIGN-SYSTEM.md` and `components.json`): buttons, text/score inputs, select, avatar, tables, cards, modals, toggles, page shell (PageLayout/Footer/Header, WelcomeBar, SectionHeader) and more. The files under `components/common/*` and `layout/*` for these are thin re-exports or wrappers, so existing imports keep working. Build new UI from these components; never write raw `<button>`, `<input>` or `<table>` and do not import `@mui/material` directly in app code. A server component cannot pass functions (e.g. `Table` `accesor`) to them: use a small `'use client'` component. After changing the design system, run `npm run ds:sync` (it is copied via `install-links=true` in `.npmrc`).
 
 ---
 

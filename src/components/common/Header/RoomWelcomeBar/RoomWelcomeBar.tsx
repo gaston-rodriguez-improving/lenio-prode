@@ -1,5 +1,6 @@
 import { ProdeRoom, User } from "@/generated/prisma";
 import React from "react";
+import { PlainButton } from "@demo/design-system";
 import { useLocalizedText } from "../../../../locale";
 import { EditRoomModal } from "../../../view/EditRoomModal";
 import { PencilIcon } from "../../Icons";
@@ -60,14 +61,13 @@ export function RoomWelcomeBar(
       <span className="shrink-0">{i18n.headerRoom}</span>
       <span className="truncate font-bold">{props.name}</span>
       {props.room && props.roomAdmin ? (
-        <button
-          type="button"
+        <PlainButton
           onClick={handleToggleModal}
-          aria-label="Edit room"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white [&_svg]:h-3.5 [&_svg]:w-3.5"
+          ariaLabel="Edit room"
+          className="!flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white [&_svg]:h-3.5 [&_svg]:w-3.5"
         >
           <PencilIcon />
-        </button>
+        </PlainButton>
       ) : null}
     </span>
   ) : (
@@ -160,12 +160,10 @@ export function RoomWelcomeBar(
               sits *under* the footer and is fully covered by the nav). Done in
               raw CSS via :has() rather than the body-padding-bottom hack, so it
               self-cleans when this component unmounts and only applies where the
-              nav exists. Scoped to the Layout shell (bg-app-gradient or its dark
-              variant bg-brand-blue). */}
+              nav exists. Scoped to the Layout shell (PageLayout, data-page-layout). */}
           <style>{`
             @media (max-width: 1023px) {
-              section.bg-app-gradient:has(.prode-mobile-nav),
-              section.bg-brand-blue:has(.prode-mobile-nav) {
+              section[data-page-layout]:has(.prode-mobile-nav) {
                 padding-bottom: 64px;
               }
             }

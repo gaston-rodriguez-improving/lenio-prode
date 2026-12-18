@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLocalizedText } from "../../../locale";
+import { TextInput } from "@demo/design-system";
 import { Button } from "../Button";
 import { Modal } from "../Modal";
 
@@ -34,9 +35,9 @@ export function PasswordModal(
       title={i18n.passwordCheckTitle}
       className="flex !min-h-max flex-col place-content-center p-3"
     >
-      <input
+      <TextInput
         placeholder={i18n.passwordCheckLabel}
-        className="mb-3 rounded-input border border-neutral-gray bg-transparent p-3 text-dark-navy shadow-none outline-none"
+        className="mb-3 !bg-transparent !p-3"
         data-testid="password-modal-input"
         value={password}
         onChange={onChange}

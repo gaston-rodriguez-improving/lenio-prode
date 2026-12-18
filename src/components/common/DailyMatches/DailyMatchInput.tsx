@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useInterval } from "../../../hooks/useInterval";
@@ -202,11 +203,9 @@ export function DailyMatchInput(
       <div className="shrink-0 flex flex-col items-center">
         <div className="flex">
           <div>
-            <input
-              type="number"
+            <ScoreInput
               min={0}
               max={99}
-              inputMode={"decimal"}
               className={className(
                 scoreInputClass,
                 resultStatus ? scoreInputStatusClass[resultStatus] : ""
@@ -223,11 +222,9 @@ export function DailyMatchInput(
             />
           </div>
           <div className="ml-[6px]">
-            <input
-              type="number"
+            <ScoreInput
               min={0}
               max={99}
-              inputMode={"decimal"}
               className={className(
                 scoreInputClass,
                 resultStatus ? scoreInputStatusClass[resultStatus] : ""

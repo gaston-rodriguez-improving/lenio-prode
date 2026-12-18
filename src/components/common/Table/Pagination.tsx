@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PlainButton } from "@demo/design-system";
 import React from "react";
 import { className } from "../../../utils/classname";
 
@@ -50,7 +50,7 @@ export function Pagination(props: PaginationProps) {
 
   return (
     <div className="flex text-[24px]">
-      <Link
+      <PlainButton
         href={prevPageLink || window.location.href}
         className={className(
           "p-1 rounded text-[40px] leading-[24px]",
@@ -58,11 +58,11 @@ export function Pagination(props: PaginationProps) {
         )}
       >
         {"‹"}
-      </Link>
+      </PlainButton>
       <div className="p-1 text-white">
         {props.page + 1} / {props.totalPages}
       </div>
-      <Link
+      <PlainButton
         href={nextPageLink || window.location.href}
         className={className(
           "p-1 rounded text-[40px] leading-[24px]",
@@ -70,7 +70,7 @@ export function Pagination(props: PaginationProps) {
         )}
       >
         {"›"}
-      </Link>
+      </PlainButton>
     </div>
   );
 }

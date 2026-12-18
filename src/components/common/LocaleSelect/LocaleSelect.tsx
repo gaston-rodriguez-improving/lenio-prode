@@ -2,6 +2,7 @@
 
 import { useLocale, useSetLocale } from "@/locale";
 import { SUPPORTED_LOCALES } from "@/locale/shared";
+import { PlainButton } from "@demo/design-system";
 import { className } from "@/utils/classname";
 
 interface LocaleSelectProps {}
@@ -16,8 +17,7 @@ export function LocaleSelect(props: LocaleSelectProps) {
     <div className="mr-auto flex text-white select-none">
       {SUPPORTED_LOCALES.map((locale, i, arr) => (
         <div key={locale}>
-          <a
-            role="button"
+          <PlainButton
             className={className(
               "text-white p-1 cursor-pointer",
               locale === current ? "bg-[#00000033]" : "hover:bg-[#00000033]"
@@ -25,7 +25,7 @@ export function LocaleSelect(props: LocaleSelectProps) {
             onClick={() => setLocale(locale)}
           >
             {locale.toLocaleUpperCase()}
-          </a>
+          </PlainButton>
           <span className="text-white p-1">{arr.length > i + 1 ? "|" : ""}</span>
         </div>
       ))}

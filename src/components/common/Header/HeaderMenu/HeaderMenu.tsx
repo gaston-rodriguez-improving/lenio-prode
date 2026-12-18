@@ -1,6 +1,7 @@
 "use client";
 
 import axios from "axios";
+import { PlainButton } from "@demo/design-system";
 import { useSession } from "next-auth/react";
 import React from "react";
 import { className } from "../../../../utils/classname";
@@ -57,12 +58,12 @@ export function HeaderMenu(props: React.PropsWithChildren<HeaderMenuProps>) {
 
   return (
     <>
-      <button
-        type="button"
+      <PlainButton
         data-testid="header-menu"
         onClick={handleOpen}
+        ariaLabel="Profile"
         className={className(
-          "relative ml-3 flex cursor-pointer border-0 bg-transparent p-0 focus:outline-none",
+          "relative ml-3 !flex cursor-pointer border-0 bg-transparent p-0 focus:outline-none",
           props.className
         )}
       >
@@ -87,7 +88,7 @@ export function HeaderMenu(props: React.PropsWithChildren<HeaderMenuProps>) {
             <CogIcon className="block h-[22px] w-[22px] text-white" />
           </span>
         </span>
-      </button>
+      </PlainButton>
       {modalOpen && (
         <HeaderModal
           image={session?.data?.user?.image}

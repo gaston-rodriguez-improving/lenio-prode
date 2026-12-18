@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useLocalizedText } from "../../../locale";
@@ -6,18 +7,6 @@ import { formatDate } from "../../../utils/date";
 import { getAdminFinalsMatchWinner } from "../../../utils/points";
 import { CountryFlag } from "../CountryFlag";
 
-// Suppress webkit/firefox number-input spinners (idempotent).
-const INPUT_STYLE_ID = "match-input-no-spinner";
-if (typeof document !== "undefined" && !document.getElementById(INPUT_STYLE_ID)) {
-  const s = document.createElement("style");
-  s.id = INPUT_STYLE_ID;
-  s.textContent = `
-    .match-input-number::-webkit-outer-spin-button,
-    .match-input-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .match-input-number[type=number] { -moz-appearance: textfield; }
-  `;
-  document.head.appendChild(s);
-}
 
 /** Map resultStatus → Tailwind bg classes (border kept at default for penaltis) */
 const STATUS_BG: Record<string, string> = {
@@ -711,14 +700,11 @@ export function UserMatchFinalsInput(
     onBlurFn: (e: React.FocusEvent<HTMLInputElement>) => void,
     isDisabled: boolean
   ) => (
-    <input
-      type="number"
-      inputMode={"decimal"}
+    <ScoreInput
       tabIndex={props.order * 4 + tabOffset}
       data-testid={testId}
       className={className(
-        "match-input-number",
-        "w-[30px] h-[30px] rounded-[2px] border border-[#a7a8a9] outline-none text-center text-[#233042] text-[17px] p-[6px]",
+                "w-[30px] h-[30px] rounded-[2px] border border-[#a7a8a9] outline-none text-center text-[#233042] text-[17px] p-[6px]",
         "disabled:opacity-80",
         goalStatusCls,
         highlightInputCls
@@ -737,15 +723,12 @@ export function UserMatchFinalsInput(
     onChangeFn: (e: React.ChangeEvent<HTMLInputElement>) => void,
     onBlurFn: (e: React.FocusEvent<HTMLInputElement>) => void
   ) => (
-    <input
+    <ScoreInput
       key={`${testId}-${showPenaltis ? "on" : "off"}`}
-      type="number"
-      inputMode={"decimal"}
       tabIndex={props.order * 4 + tabOffset}
       data-testid={testId}
       className={className(
-        "match-input-number",
-        "w-[30px] h-[30px] rounded-[2px] border border-[#a7a8a9] outline-none text-center text-[#233042] text-[17px] p-[6px]",
+                "w-[30px] h-[30px] rounded-[2px] border border-[#a7a8a9] outline-none text-center text-[#233042] text-[17px] p-[6px]",
         "disabled:opacity-80",
         penaltisStatusCls,
         highlightInputCls

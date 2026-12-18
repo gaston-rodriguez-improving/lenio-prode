@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Button } from "@/components/common/Button";
 
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { useLocalizedText } from "@/locale";
@@ -35,16 +35,20 @@ export function OfflineContent() {
               </ul>
 
               <div className="offline-actions">
-                <Link href="/" className="offline-button offline-button-primary">
+                <Button
+                  href="/"
+                  variant="secondary"
+                  className="!w-full justify-center min-h-[46px] !text-[18px]"
+                >
                   {i18n.offlineButtonHome}
-                </Link>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="transparent"
                   onClick={() => window.location.reload()}
-                  className="offline-button offline-button-secondary"
+                  className="!w-full justify-center min-h-[46px] !text-[18px]"
                 >
                   {i18n.offlineButtonRetry}
-                </button>
+                </Button>
               </div>
             </div>
           </section>
@@ -165,39 +169,6 @@ export function OfflineContent() {
           flex-direction: column;
           gap: 12px;
           margin-top: 24px;
-        }
-
-        .offline-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 100%;
-          min-height: 46px;
-          padding: 10px 20px;
-          border-radius: 8px;
-          font-size: 18px;
-          font-weight: 700;
-          text-align: center;
-          text-decoration: none;
-          cursor: pointer;
-          transition:
-            filter 150ms ease,
-            background-color 150ms ease;
-        }
-
-        .offline-button:hover {
-          filter: brightness(1.05);
-        }
-
-        .offline-button-primary {
-          background-color: #5fa0d7;
-          color: #fff;
-        }
-
-        .offline-button-secondary {
-          background-color: transparent;
-          border: 1px solid rgba(255, 255, 255, 0.82);
-          color: #fff;
         }
 
         .offline-footer {

@@ -1,4 +1,5 @@
 import { signOut } from "next-auth/react";
+import { PlainButton, TextInput } from "@demo/design-system";
 import React from "react";
 import {
   useLocalizedText,
@@ -129,9 +130,9 @@ export function HeaderModal(props: React.PropsWithChildren<HeaderModalProps>) {
             <label className="text-[20px] font-semibold text-dark-navy">
               {i18n.profileNameLabel}
             </label>
-            <input
+            <TextInput
               data-testid="profile-name-input"
-              className="mt-1 w-full max-w-full border border-solid border-neutral-gray bg-white px-2 py-1 text-[16px] text-dark-navy shadow-none outline-none"
+              className="mt-1 max-w-full !rounded-none !px-2 !py-1 !text-[16px]"
               value={name}
               onChange={handleNameChange}
             />
@@ -167,8 +168,7 @@ export function HeaderModal(props: React.PropsWithChildren<HeaderModalProps>) {
           <div className="ml-auto flex select-none items-center">
             {SUPPORTED_LOCALES.map((locale, i, arr) => (
               <React.Fragment key={locale}>
-                <a
-                  role="button"
+                <PlainButton
                   className={className(
                     "cursor-pointer rounded-sm px-1.5 py-0.5 font-sans text-[14px] font-normal text-dark-navy hover:bg-[rgba(0,25,44,0.08)]",
                     locale === currentLocale
@@ -178,7 +178,7 @@ export function HeaderModal(props: React.PropsWithChildren<HeaderModalProps>) {
                   onClick={() => setLocale(locale)}
                 >
                   {locale.toUpperCase()}
-                </a>
+                </PlainButton>
                 {i < arr.length - 1 && (
                   <span className="px-0.5 text-[14px] text-dark-navy">|</span>
                 )}

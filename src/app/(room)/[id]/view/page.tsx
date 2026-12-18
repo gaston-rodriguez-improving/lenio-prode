@@ -1,4 +1,5 @@
 'use client'
+import { Button } from "@/components/common/Button";
 import React from "react";
 import { Match, ProdeRoom, User } from "@/generated/prisma";
 import { BrandLogo } from "@/components/common/BrandLogo";
@@ -142,24 +143,17 @@ export default function ViewPage() {
       <div className="ml-auto flex flex-wrap items-center gap-2 shrink-0">
         {allStages
           .filter((s) => s !== activeStage)
-          .map((s) =>
-            isStageOpen(s) ? (
-              <button
-                key={s}
-                onClick={() => setStage(s)}
-                className="inline-flex items-center justify-center rounded-md border border-white/40 px-3 py-[5px] text-[13px] font-semibold leading-none text-white whitespace-nowrap transition hover:bg-white/10 cursor-pointer"
-              >
-                {stageMeta[s].label}
-              </button>
-            ) : (
-              <span
-                key={s}
-                className="inline-flex items-center justify-center rounded-md border border-white/40 px-3 py-[5px] text-[13px] font-semibold leading-none text-white whitespace-nowrap opacity-50 pointer-events-none select-none"
-              >
-                {stageMeta[s].label}
-              </span>
-            )
-          )}
+          .map((s) => (
+            <Button
+              key={s}
+              size="small"
+              invert
+              disabled={!isStageOpen(s)}
+              onClick={() => setStage(s)}
+            >
+              {stageMeta[s].label}
+            </Button>
+          ))}
       </div>
     </div>
   );
@@ -186,12 +180,9 @@ export default function ViewPage() {
             noMarginTop={!props?.userRanking}
             title={
               <div className="relative flex w-full items-center min-h-[1em]">
-                <button
-                  onClick={() => router.back()}
-                  className="inline-flex shrink-0 items-center justify-center rounded-md border border-white/40 px-3 py-[5px] text-[13px] font-semibold leading-none text-white whitespace-nowrap transition hover:bg-white/10 cursor-pointer"
-                >
+                <Button size="small" invert onClick={() => router.back()}>
                   ‹ {i18n.buttonLabelBack}
-                </button>
+                </Button>
                 <span className="absolute inset-0 flex items-center justify-center pointer-events-none gap-2">
                   <UserImage
                     small

@@ -1,3 +1,4 @@
+import { ScoreInput } from "@demo/design-system";
 import React from "react";
 import { useCountries } from "../../../hooks";
 import { useLocalizedText } from "../../../locale";
@@ -12,21 +13,6 @@ import { ButtonIcon } from "../ButtonIcon";
 import { CountryFlag } from "../CountryFlag";
 import { EditIcon } from "../Icons";
 
-// Spinner-removal utility injected once at module load.
-// We need to suppress the webkit/firefox number-input spinners globally
-// for these inputs. A tiny <style> tag is the cleanest approach in Tailwind 4
-// since there is no utility for -webkit-appearance on pseudo-elements.
-const INPUT_STYLE_ID = "match-input-no-spinner";
-if (typeof document !== "undefined" && !document.getElementById(INPUT_STYLE_ID)) {
-  const s = document.createElement("style");
-  s.id = INPUT_STYLE_ID;
-  s.textContent = `
-    .match-input-number::-webkit-outer-spin-button,
-    .match-input-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .match-input-number[type=number] { -moz-appearance: textfield; }
-  `;
-  document.head.appendChild(s);
-}
 
 /** Map resultStatus → Tailwind bg classes while keeping the default border. */
 const STATUS_CLASSES: Record<string, string> = {
@@ -201,15 +187,12 @@ export function MatchInput(props: React.PropsWithChildren<MatchInputProps>) {
           this column and knocking the team columns out of alignment row-to-row. */}
       <div className="flex-none flex flex-col items-center justify-center w-[76px] gap-[3px]">
         <div className="flex">
-          <input
+          <ScoreInput
             min={0}
             max={99}
-            type="number"
-            inputMode={"decimal"}
             data-testid="group-match-goals-left"
             className={className(
-              "match-input-number",
-              "text-[17px] w-[34px] h-[34px] rounded-[6px] outline-none text-black text-center border",
+                            "text-[17px] w-[34px] h-[34px] rounded-[6px] outline-none text-black text-center border",
               "disabled:opacity-80",
               inputStatusCls
             )}
@@ -218,15 +201,12 @@ export function MatchInput(props: React.PropsWithChildren<MatchInputProps>) {
             disabled={props.disabled}
             onBlur={handleLeftInputBlur}
           />
-          <input
+          <ScoreInput
             min={0}
             max={99}
-            type="number"
-            inputMode={"decimal"}
             data-testid="group-match-goals-right"
             className={className(
-              "match-input-number",
-              "text-[17px] w-[34px] h-[34px] rounded-[6px] outline-none text-black text-center border ml-[8px]",
+                            "text-[17px] w-[34px] h-[34px] rounded-[6px] outline-none text-black text-center border ml-[8px]",
               "disabled:opacity-80",
               inputStatusCls
             )}

@@ -1,5 +1,5 @@
 import React from "react";
-import { className } from "@/utils/classname";
+import { PageLayout } from "@demo/design-system";
 
 interface LayoutProps {
   className?: string;
@@ -8,16 +8,12 @@ interface LayoutProps {
 
 export function Layout(props: React.PropsWithChildren<LayoutProps>) {
   return (
-    <section
-      className={className(
-        "text-dark-navy min-h-[100dvh] flex flex-col",
-        props.dark
-          ? "bg-brand-blue bg-[url('/bg-trophy.png')] bg-no-repeat bg-[center_60%] bg-cover bg-fixed text-white relative isolate"
-          : "bg-app-gradient",
-        props.className,
-      )}
+    <PageLayout
+      className={props.className}
+      dark={props.dark}
+      backgroundImage={props.dark ? "/bg-trophy.png" : undefined}
     >
       {props.children}
-    </section>
+    </PageLayout>
   );
 }
