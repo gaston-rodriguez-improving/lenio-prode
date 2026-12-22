@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 
 export default function RootPage() {
-  redirect('/login');
+  // In demo mode there is no login step.
+  redirect(process.env.DEMO_AUTH_BYPASS === 'true' && process.env.NODE_ENV !== 'production' ? '/rooms' : '/login');
 }
